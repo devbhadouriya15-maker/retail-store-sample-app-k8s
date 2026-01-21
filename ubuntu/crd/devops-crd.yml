@@ -1,0 +1,41 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: devopsbatches.trainwithshubham.com
+spec:
+  group: trainwithshubham.com
+  scope: Namespaced
+  names:
+    plural: devopsbatches
+    singular: devopsbatch
+    kind: DevOpsBatch
+    shortNames:
+      - junoon
+      - batches
+      - tws
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              name:
+                type: string
+                description: "this is the name of devops batch"
+              duration:
+                type: string
+                description: "this is the duration of devops batch"
+              mode:
+                type: string
+                description: "this is the mode of the batch eg. Live/Record"
+              platform:
+                type: string
+                description: "this is the platform"
+
+                  
+
