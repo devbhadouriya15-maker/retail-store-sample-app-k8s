@@ -84,3 +84,5 @@ kubectl get svc
 kubectl config current-context
 kubectl config get-contexts
 sudo su
+sudo suu
+sudo su
