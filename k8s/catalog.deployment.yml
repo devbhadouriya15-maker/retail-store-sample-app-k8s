@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-deployment
+  namespace: retail-store
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog
+  template:
+    metadata:
+      labels:
+        app: catalog
+    spec:
+      containers:
+        - name: catalog
+          image: devbha15/catalog:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: "mysql"             # your MySQL service name
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: "root"              # or your configured user
+            - name: DB_PASSWORD
+              value: "rootpassword"      # or your configured password
+            - name: DB_NAME
+              value: "catalogdb"         # database name
+
